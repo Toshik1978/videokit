@@ -14,7 +14,7 @@ RUN npm run build
 
 # Stage 2: runtime. CPU-only: transcription runs on a remote OpenAI-compatible service, so the image
 # carries no speech model, no GPU libraries and no model cache.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 LABEL org.opencontainers.image.title="VideoKit" \
       org.opencontainers.image.description="Self-hosted video tools in one container, starting with YouTube Prep." \
