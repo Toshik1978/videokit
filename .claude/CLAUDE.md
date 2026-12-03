@@ -166,7 +166,7 @@ Dockerfile, compose.yaml, scripts/{docker_smoke.sh,image_size_guard.sh,changelog
 ## Gotchas
 
 - The Python version lives in four places — `.mise.toml`, `backend/.python-version`,
-  `requires-python` and the Dockerfile's `python:X.Y-slim` tag (now `python:3.14-slim`) — and
+  `requires-python` and the Dockerfile's `python:X.Y-slim` tag (now `python:3.15-slim`) — and
   Dependabot bumps none of them (it ignores minor/major of the `python` image).
   Before moving to a new minor, check that the backend dependencies ship wheels for it.
 - TypeScript stays on 6.x: vue-tsc and typescript-eslint use the TypeScript programmatic API,
