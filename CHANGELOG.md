@@ -8,6 +8,40 @@ Versions follow [semver](https://semver.org). Commits follow
 
 ---
 
+## v0.5.0 — 2026-12-22
+
+New default models. YouTube Prep now uses Claude Opus 5.6, at the same prices as Opus 5.5. Anthropic
+keeps requests to it for 30 days: if your organization has zero data retention, set
+`ANTHROPIC_MODEL=claude-opus-5-5` before you update. Video Generation now uses Gemini Omni 1.2
+Flash, which is about a third cheaper: roughly US$0.07 per second at 720p and US$0.10 at 1080p. If
+your `.env` sets `ANTHROPIC_MODEL` or `OMNI_MODEL`, that value still wins; remove or change it to get
+the new default. Google labels Omni 1.1 a previous generation and has routed it to 1.2 since
+2026-12-03. The image moves to Python 3.15, and dependencies are up to date, including a fix for
+slow parsing of crafted trace headers in opentelemetry-api (GHSA-mf5v-w3w3-f6cg).
+
+### Features
+
+- feat(video-generation): default to Gemini Omni 1.2 Flash ([ff27ebe](https://github.com/toshik1978/videokit/commit/ff27ebe08661d8c61a8b310ab9c3e1ca4a745347))
+- feat(video-generation): call Gemini Omni on the v1 API ([3053376](https://github.com/toshik1978/videokit/commit/3053376a6fa6505ec51ea860eeb61bb2063f0979))
+- feat(youtube-prep): default to Claude Opus 5.6 ([5383bf2](https://github.com/toshik1978/videokit/commit/5383bf2703ebe11f2328df63a17ebbcb5262babd))
+
+### Bug Fixes
+
+- fix(deps): bump opentelemetry-api to 1.45.2 ([b752117](https://github.com/toshik1978/videokit/commit/b752117f3df67794aa6822738c55e44260e3bd44))
+- fix(video-generation): pin the Omni client to the v1beta API ([7547ca1](https://github.com/toshik1978/videokit/commit/7547ca1a8346dfcac008e881bb17126fe7a994b2))
+
+### Others
+
+- ci: group Dependabot security updates ([80e4132](https://github.com/toshik1978/videokit/commit/80e4132dc33bc87fb96e5bdad4e02ec10a831091))
+- ci(dependabot): apply house defaults ([920a2c4](https://github.com/toshik1978/videokit/commit/920a2c413b793760d0c43708125cda4a58e7c867))
+- docs: require the default suites to pass with any ordinary ffmpeg build ([d4a221a](https://github.com/toshik1978/videokit/commit/d4a221a5d0f073f5923196af5e8f03866c5747f5))
+- ci: modern gitleaks hook, python3 denylist, file guards, actionlint and hadolint ([cb3691a](https://github.com/toshik1978/videokit/commit/cb3691aaaa73e8279be0477c64272f274303969b))
+- ci: replace deprecated gitleaks detect with gitleaks git ([6cebcf1](https://github.com/toshik1978/videokit/commit/6cebcf15b74ce590b8a4ad74423ba4d7d93db619))
+- build: pin actionlint backend and gitleaks version ([1e88235](https://github.com/toshik1978/videokit/commit/1e8823504f5136362add964fda2e4fac3313a83e))
+- build: bump Python to 3.15 (#22) ([f58ed34](https://github.com/toshik1978/videokit/commit/f58ed34e22eacb5c0b92895e08554c70d9bed3cd))
+
+---
+
 ## v0.4.1 — 2026-10-31
 
 YouTube Prep no longer fails a whole job over its chapters. Videos shorter than 45 seconds (was 30)
