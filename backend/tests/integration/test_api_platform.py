@@ -135,7 +135,7 @@ def test_health(client: TestClient) -> None:
     assert body["queue_length"] == 0
     openai = {"name": "openai", "ready": True, "detail": "model=whisper-1"}
     assert body["providers"]["transcription"] == [openai]
-    assert body["providers"]["llm"] == [{"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-5"}]
+    assert body["providers"]["llm"] == [{"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-6"}]
     assert body["providers"]["video"] == []
     assert "sk-test-secret" not in response.text
 

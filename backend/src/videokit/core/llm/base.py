@@ -78,7 +78,7 @@ class Usage:
 class GenerationResponse:
     data: dict[str, Any]  # parsed JSON output
     usage: Usage
-    provider: str  # "<provider>:<model>", e.g. "anthropic:claude-opus-5-5"
+    provider: str  # "<provider>:<model>", e.g. "anthropic:claude-opus-5-6"
 
     @property
     def model(self) -> str:

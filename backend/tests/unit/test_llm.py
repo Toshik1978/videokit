@@ -68,7 +68,7 @@ def test_usage_adds_up_video_output_tokens() -> None:
 
 
 def test_response_model_comes_from_provider() -> None:
-    assert GenerationResponse({}, Usage(), "anthropic:claude-opus-5-5").model == "claude-opus-5-5"
+    assert GenerationResponse({}, Usage(), "anthropic:claude-opus-5-6").model == "claude-opus-5-6"
 
 
 # --- FakeLLM -----------------------------------------------------------------------------------
@@ -99,7 +99,7 @@ def test_fake_llm_accepts_full_responses() -> None:
 
 
 def test_chain_falls_back_and_records_provider() -> None:
-    first = FakeLLM([ProviderError("overloaded")], name="anthropic", model="claude-opus-5-5")
+    first = FakeLLM([ProviderError("overloaded")], name="anthropic", model="claude-opus-5-6")
     second = FakeLLM([{"title": "ok"}], name="openai", model="m")
     chain = LLMChain([first, second])
     assert isinstance(chain, LLMProvider)
@@ -130,7 +130,7 @@ def test_chain_requires_providers_and_reports_status() -> None:
 
 
 def _message(
-    text: str = '{"title": "Hidden Gem"}', stop_reason: str = "end_turn", model: str = "claude-opus-5-5"
+    text: str = '{"title": "Hidden Gem"}', stop_reason: str = "end_turn", model: str = "claude-opus-5-6"
 ) -> BetaMessage:
     return BetaMessage.model_validate(
         {
@@ -162,7 +162,7 @@ def _client(message: BetaMessage | None = None, error: Exception | None = None) 
 
 
 def _provider(client: MagicMock, **settings: Any) -> AnthropicProvider:
-    values: dict[str, Any] = {"anthropic_api_key": "sk-test", "anthropic_model": "claude-opus-5-5"}
+    values: dict[str, Any] = {"anthropic_api_key": "sk-test", "anthropic_model": "claude-opus-5-6"}
     values.update(settings)
     return AnthropicProvider(Settings(**values), client=client)
 
@@ -183,7 +183,7 @@ def test_anthropic_request_shape() -> None:
     _provider(client, anthropic_effort="high").generate(_request())
 
     sent = _sent(client)
-    assert sent["model"] == "claude-opus-5-5"
+    assert sent["model"] == "claude-opus-5-6"
     assert sent["max_tokens"] == anthropic_module.MAX_TOKENS
     assert sent["system"] == "You write YouTube metadata."
     assert sent["thinking"] == {"type": "adaptive"}
@@ -240,12 +240,12 @@ def test_anthropic_without_transcript_sends_only_frames() -> None:
 
 
 def test_anthropic_response_parsing() -> None:
-    client = _client(_message(model="claude-opus-5-5"))
+    client = _client(_message(model="claude-opus-5-6"))
     response = _provider(client).generate(_request())
     assert response == GenerationResponse(
         data={"title": "Hidden Gem"},
         usage=Usage(input_tokens=120, output_tokens=45, cache_read_tokens=3000, cache_write_tokens=700),
-        provider="anthropic:claude-opus-5-5",
+        provider="anthropic:claude-opus-5-6",
     )
 
 
@@ -254,6 +254,7 @@ def test_anthropic_response_parsing() -> None:
     [
         _message(stop_reason="refusal"),
         _message(stop_reason="max_tokens"),
+        _message(stop_reason="schema_enforcement_failed"),  # Opus 5.6: output that never matched the schema
         _message(text="not json"),
         _message(text="[1, 2]"),
     ],
@@ -271,7 +272,7 @@ def test_anthropic_api_errors_are_provider_errors() -> None:
 
 
 def test_anthropic_check() -> None:
-    assert _provider(_client()).check() == ProviderStatus(ready=True, detail="model=claude-opus-5-5")
+    assert _provider(_client()).check() == ProviderStatus(ready=True, detail="model=claude-opus-5-6")
     missing = ProviderStatus(ready=False, detail="missing ANTHROPIC_API_KEY")
     assert _provider(_client(), anthropic_api_key=None).check() == missing
 

@@ -27,7 +27,7 @@ def test_defaults() -> None:
     assert s.openai_transcribe_model == "whisper-1"
     assert s.llm_providers == ["anthropic"]
     assert s.anthropic_api_key is None
-    assert s.anthropic_model == "claude-opus-5-5"
+    assert s.anthropic_model == "claude-opus-5-6"
     assert s.anthropic_effort == "medium"
     assert s.openai_api_key is None
     assert s.openai_model is None

@@ -33,7 +33,7 @@ from videokit.tools.youtube_prep.schema import OUTPUT_SCHEMA, YouTubePrepResult
 MakeVideo = Callable[..., Path]
 pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 LONG = {"colors": ("red", "blue", "green"), "segment_s": 16.0}  # 48 s, long enough for chapters
 VALID: dict[str, Any] = {
     "language": "en",

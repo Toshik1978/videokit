@@ -101,7 +101,7 @@ decision, why, and what else was considered.
 - **Decision**: `LLMProvider` interface: `generate(request) -> (json, usage)` where the request
   carries system prompt, transcript text, timestamped frames, a JSON schema and optional follow-up
   messages (repair/regenerate).
-  - **Anthropic** (default `claude-opus-5-5`): Messages API via official SDK, streaming with
+  - **Anthropic** (default `claude-opus-5-6`): Messages API via official SDK, streaming with
     `get_final_message()`, adaptive thinking, `output_config.effort` = `medium` (configurable),
     `output_config.format` JSON schema, refusal-fallback (`fallbacks: "default"`) enabled, and a
     `cache_control` breakpoint after the frames+transcript block so regenerate/repair calls read
@@ -110,6 +110,11 @@ decision, why, and what else was considered.
     official SDK, `input_image` (base64 JPEG) blocks with labels, `text.format` JSON schema
     (strict).
   - Fallback across providers on any non-retryable or exhausted-retry error (FR-010).
+- **Model update** (2026-12-22): the default moves from `claude-opus-5-5` to `claude-opus-5-6` at the
+  same prices and with the same request shape. Output that never matches the schema ends with
+  `stop_reason: "schema_enforcement_failed"`, a provider failure like any other early stop. 5.6 needs
+  30-day data retention: an organization under zero data retention gets a 400 unless Anthropic
+  approved it, and sets `ANTHROPIC_MODEL=claude-opus-5-5`.
 - **Rationale**: Neither vendor ingests video directly; frames + transcript is the common
   denominator. Structured output removes JSON parsing failures. Caching makes regenerate cheap
   (SC-004).

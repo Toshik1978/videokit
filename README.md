@@ -176,6 +176,7 @@ The most important variables:
 | `OPENAI_TRANSCRIBE_API_KEY` | none | Optional transcription key. For OpenAI's API it is used instead of `OPENAI_API_KEY`; for a self-hosted server it is the only key sent (none when unset). |
 | `LLM_PROVIDERS` | `anthropic` | Ordered, comma-separated: `anthropic`, `openai`. The next one is tried if one fails. |
 | `ANTHROPIC_API_KEY` | none | Required if `anthropic` is listed. |
+| `ANTHROPIC_MODEL` | `claude-opus-5-6` | Model id sent to the Anthropic API. The default needs 30-day data retention at Anthropic: if your organization has zero data retention, set `claude-opus-5-5`. |
 | `OPENAI_API_KEY` | none | Required if `openai` is in `LLM_PROVIDERS`, or for OpenAI transcription when `OPENAI_TRANSCRIBE_API_KEY` is unset. Not needed for a self-hosted transcription server. |
 | `OPENAI_MODEL` | none | Required if `openai` is in `LLM_PROVIDERS`. It has no default so a stale model id is never pinned. |
 | `VIDEO_PROVIDERS` | empty | Ordered, comma-separated: `omni`. Empty hides the Video Generation tool. |
@@ -317,6 +318,10 @@ What leaves your machine depends on the providers you choose:
 
 The full video file is never sent to any provider. By using cloud providers you accept their terms
 and data handling.
+
+Anthropic keeps requests to the default model, Claude Opus 5.6, for 30 days. Organizations with zero
+data retention get an error from it unless Anthropic approved them; set
+`ANTHROPIC_MODEL=claude-opus-5-5` instead.
 
 Google stores each Video Generation request on its side for the retention period of your AI Studio
 project (55 days by default on the paid tier). VideoKit deletes each stored request right after it

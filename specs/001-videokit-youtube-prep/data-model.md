@@ -35,7 +35,7 @@ discovered from `frontend/src/tools/*/index.ts`.
 | `duration_s` | real? | from ffprobe |
 | `language` | text? | detected spoken language (ISO 639-1) |
 | `no_speech` | bool | FR-033 |
-| `providers` | JSON | `{"transcription": "local", "llm": "anthropic:claude-opus-5-5"}` |
+| `providers` | JSON | `{"transcription": "local", "llm": "anthropic:claude-opus-5-6"}` |
 | `usage` | JSON | `{"input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "audio_minutes", "cost_usd": number|null}` accumulated incl. regenerations (FR-032) |
 
 `queue_position` is derived, not stored: 1 + count of `queued` jobs with earlier `queued_at`
@@ -135,4 +135,4 @@ Sections (regenerate unit): `cover_titles`, `title`, `description`, `tags`, `has
 | `name` | str | `local`, `openai` (transcription); `anthropic`, `openai` (llm) |
 | `order` | int | position in `TRANSCRIBE_PROVIDERS` / `LLM_PROVIDERS` |
 | `ready` | bool | startup validation result (FR-012/FR-013) |
-| `detail` | str | e.g. `device=cuda`, `model=claude-opus-5-5`, or why not ready (no secrets) |
+| `detail` | str | e.g. `device=cuda`, `model=claude-opus-5-6`, or why not ready (no secrets) |

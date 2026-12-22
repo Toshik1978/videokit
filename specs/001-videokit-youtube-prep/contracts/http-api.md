@@ -14,7 +14,7 @@ with an appropriate status; messages never include secrets, transcript text or s
   "providers": {
     "transcription": [{"name": "local", "ready": true, "detail": "device=cuda"},
                       {"name": "openai", "ready": true, "detail": "model=whisper-1"}],
-    "llm": [{"name": "anthropic", "ready": true, "detail": "model=claude-opus-5-5"},
+    "llm": [{"name": "anthropic", "ready": true, "detail": "model=claude-opus-5-6"},
             {"name": "openai", "ready": false, "detail": "missing OPENAI_API_KEY"}]
   },
   "queue_length": 1
@@ -61,7 +61,7 @@ Request: `{"size": 1234567890, "file_name": "trip.mp4"}`
   "expires_at": "2026-10-12T10:00:00Z",
   "duration_s": 1234.5,
   "language": "en",
-  "providers": {"transcription": "local", "llm": "anthropic:claude-opus-5-5"},
+  "providers": {"transcription": "local", "llm": "anthropic:claude-opus-5-6"},
   "usage": {"input_tokens": 51234, "output_tokens": 5120, "cache_read_tokens": 0,
             "cache_write_tokens": 48000, "audio_minutes": 0, "cost_usd": 0.31},
   "result": null

@@ -10,7 +10,7 @@ Build videokit as a single-container web app: a Python/FastAPI backend with a sh
 (tus-based resumable uploads, SQLite-backed job queue with one in-process worker, ffmpeg media
 extraction, transcription and LLM provider chains with fallback, TTL purge) and self-registering
 tools, plus a mobile-first Vue 3 SPA. The first tool, YouTube Prep, extracts a timestamped
-transcript and up to 80 scene-aware frames, asks the configured LLM (Claude Opus 5.5 by default,
+transcript and up to 80 scene-aware frames, asks the configured LLM (Claude Opus 5.6 by default,
 OpenAI as alternative/fallback) for structured metadata, then normalizes, validates and renders it
 deterministically in code — including the exact quoted chapter format — with one repair attempt.
 Results are shown as editable cards with Copy and per-section Regenerate (cheap via prompt

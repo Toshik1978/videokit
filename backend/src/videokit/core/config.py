@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     openai_transcribe_api_key: SecretStr | None = None
     llm_providers: Annotated[list[str], NoDecode] = ["anthropic"]
     anthropic_api_key: SecretStr | None = None
-    anthropic_model: str = "claude-opus-5-5"
+    anthropic_model: str = "claude-opus-5-6"
     anthropic_effort: str = "medium"
     openai_api_key: SecretStr | None = None
     openai_model: str | None = None

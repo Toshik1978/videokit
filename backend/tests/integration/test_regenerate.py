@@ -36,7 +36,7 @@ from videokit.tools.youtube_prep import languages, pipeline, prompt
 from videokit.tools.youtube_prep.languages import LanguageSetting
 from videokit.tools.youtube_prep.schema import OUTPUT_SCHEMA, SECTIONS, YouTubePrepResult
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 DURATION_S = 48.0
 VALID: dict[str, Any] = {
     "language": "en",

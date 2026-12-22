@@ -140,7 +140,7 @@ OUTPUT: dict[str, Any] = {
 
 
 def _run_job(tmp_path: Path, video: Path, fallback: str | None) -> tuple[dict[str, Any], FakeLLM]:
-    llm = FakeLLM([OUTPUT], model="claude-opus-5-5")
+    llm = FakeLLM([OUTPUT], model="claude-opus-5-6")
     settings = Settings(
         transcribe_providers=["openai"],
         openai_transcribe_api_key=SecretStr("stt-test"),
@@ -196,7 +196,7 @@ def test_each_job_keeps_its_own_language_through_a_regenerate(tmp_path: Path, ma
     video = make_video(audio=True, colors=("red", "blue", "green"), segment_s=12.0)
     only_title = {k: ("" if k in ("title", "description") else []) for k in OUTPUT if k != "language"}
     regen = {"language": "en", **only_title, "title": "Shorter title"}
-    llm = FakeLLM([OUTPUT, OUTPUT, regen, regen, regen], model="claude-opus-5-5")
+    llm = FakeLLM([OUTPUT, OUTPUT, regen, regen, regen], model="claude-opus-5-6")
     settings = Settings(
         transcribe_providers=["openai"],
         openai_transcribe_api_key=SecretStr("stt-test"),

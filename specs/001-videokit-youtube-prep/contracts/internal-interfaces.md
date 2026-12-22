@@ -91,7 +91,7 @@ class GenerationRequest:
 class GenerationResponse:
     data: dict                            # parsed, schema-valid JSON
     usage: Usage                          # tokens incl. cache read/write
-    provider: str                         # "anthropic:claude-opus-5-5"
+    provider: str                         # "anthropic:claude-opus-5-6"
 ```
 
 - The stable prefix (system + context + frames) comes first so providers can cache it; `turns`

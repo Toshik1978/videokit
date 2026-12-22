@@ -10,6 +10,7 @@ USAGE = Usage(input_tokens=1_000_000, output_tokens=100_000, cache_read_tokens=2
 
 def test_default_prices() -> None:
     assert DEFAULT_PRICES == {
+        "claude-opus-5-6": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.00},
         "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.00},
         "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.10, "cache_write": 2.50},
         "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
@@ -25,6 +26,7 @@ def test_default_prices() -> None:
 @pytest.mark.parametrize(
     ("model", "expected"),
     [
+        ("claude-opus-5-6", 4.0 + 2.0 + 0.4 + 2.0),
         ("claude-opus-5-5", 4.0 + 2.0 + 0.4 + 2.0),
         ("claude-sonnet-5-5", 2.0 + 1.0 + 0.2 + 1.0),
         ("claude-opus-5", 5.0 + 2.5 + 1.0 + 2.5),

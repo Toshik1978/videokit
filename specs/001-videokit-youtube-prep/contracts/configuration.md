@@ -18,7 +18,7 @@ placeholder values only. It also holds `PUID`/`PGID`, which are read by `docker 
 | `OPENAI_TRANSCRIBE_MODEL` | `whisper-1` | must support segment timestamps |
 | `LLM_PROVIDERS` | `anthropic` | ordered, comma-separated: `anthropic`, `openai` |
 | `ANTHROPIC_API_KEY` | — | required if `anthropic` listed |
-| `ANTHROPIC_MODEL` | `claude-opus-5-5` | |
+| `ANTHROPIC_MODEL` | `claude-opus-5-6` | |
 | `ANTHROPIC_EFFORT` | `medium` | `low` \| `medium` \| `high` |
 | `OPENAI_API_KEY` | — | required if any `openai` provider listed |
 | `OPENAI_MODEL` | — | LLM model id; required if `openai` is in `LLM_PROVIDERS` (no default, to avoid pinning a stale id) |

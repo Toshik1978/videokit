@@ -99,7 +99,7 @@ def test_health_reports_each_provider_in_order_without_secrets(env: pytest.Monke
             {"name": "openai", "ready": True, "detail": "model=whisper-1"},
         ],
         "llm": [
-            {"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-5"},
+            {"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-6"},
             {"name": "openai", "ready": True, "detail": "model=example-model"},
         ],
         "video": [],
@@ -118,7 +118,7 @@ def test_cloud_only_with_placeholder_keys_starts(env: pytest.MonkeyPatch) -> Non
 
     assert body["providers"] == {
         "transcription": [{"name": "openai", "ready": True, "detail": "model=whisper-1"}],
-        "llm": [{"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-5"}],
+        "llm": [{"name": "anthropic", "ready": True, "detail": "model=claude-opus-5-6"}],
         "video": [],
     }
     assert PLACEHOLDER not in text
@@ -241,7 +241,7 @@ def fallback_client(tmp_path: Path) -> Iterator[tuple[TestClient, Providers]]:
         ),
         llm=LLMChain(
             [
-                FakeLLM([ProviderError("overloaded")], name="anthropic", model="claude-opus-5-5"),
+                FakeLLM([ProviderError("overloaded")], name="anthropic", model="claude-opus-5-6"),
                 FakeLLM([VALID], name="openai", model="example-model"),
             ]
         ),
