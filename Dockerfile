@@ -2,7 +2,7 @@
 
 # Stage 0: the uv binary. A named FROM stage is what Dependabot tracks; it is only mounted into the
 # sync steps below and never copied, so uv is not part of the runtime image.
-FROM ghcr.io/astral-sh/uv:0.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.14 AS uv
 
 # Stage 1: build the SPA.
 FROM node:24-slim AS frontend

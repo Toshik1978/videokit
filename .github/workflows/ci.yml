@@ -154,7 +154,7 @@ jobs:
         if: github.event_name == 'pull_request'
         # Pull requests from forks get a read-only token and cannot comment.
         continue-on-error: true
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           recreate: true
           path: coverage-summary.md
