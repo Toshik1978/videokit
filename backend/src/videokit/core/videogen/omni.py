@@ -39,9 +39,8 @@ logger = logging.getLogger("videokit")
 
 # always explicit: the SDK would otherwise read GOOGLE_GEMINI_BASE_URL
 GEMINI_API_URL = "https://generativelanguage.googleapis.com/"
-# The Gemini Developer API serves the Omni models only on v1beta: v1 answers "Model is not found ... for api
-# version v1", while google-genai >= 3.0 calls v1 unless told otherwise. Move once GET v1/models/<model> answers 200.
-GEMINI_API_VERSION = "v1beta"
+# always explicit: a changed SDK default or GOOGLE_GENAI_API_VERSION would otherwise move it (research V2)
+GEMINI_API_VERSION = "v1"
 CAPABILITIES = Capabilities(
     durations_s=[5, 6, 7, 8, 9, 10],
     max_pictures=7,

@@ -84,6 +84,11 @@ Provider facts were checked against Google's official documentation on 2026-10-2
   Google Cloud's enterprise endpoint, not this API). The adapter therefore pins
   `api_version="v1beta"` (`omni.GEMINI_API_VERSION`), which also overrides
   `GOOGLE_GENAI_API_VERSION`; move to `v1` once `GET v1/models/<OMNI_MODEL>` answers 200.
+  **Update** (2026-12-22): `GET v1/models/gemini-omni-1.2-flash` now answers 200 and `v1` exposes the
+  create, get, cancel and delete methods the adapter calls, so it pins `api_version="v1"`. Google's
+  Omni guide still shows `v1beta` in its examples. Verified live on `v1` the same
+  day (`pytest -m live -k omni`): a 5 s 720p clip delivered inline, a 10 s 1080p clip delivered as a
+  URI, and deleting the stored interaction.
 - **SDK gotcha**: `interactions.*` raises `google.genai._interactions.APIStatusError` subclasses
   (`BadRequestError`, `RateLimitError`, `PermissionDeniedError`, …) which are *not*
   `google.genai.errors.APIError`; the adapter catches both families and maps by HTTP status and
