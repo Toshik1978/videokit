@@ -1,7 +1,11 @@
+// Load the lazy route pages up front: compiling them inside the first test can exceed its timeout.
+import '@/tools/youtube-prep/JobPage.vue';
+
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory } from 'vue-router';
 
+import App from '@/App.vue';
 import UsageFooter from '@/components/UsageFooter.vue';
 import { createI18nInstance } from '@/i18n';
 import en from '@/i18n/en.json';
@@ -96,7 +100,6 @@ describe('usage footer on the job page', () => {
     const router = createAppRouter(createMemoryHistory(), [tool as ToolModule]);
     await router.push('/tools/youtube-prep/jobs/j1');
     await router.isReady();
-    const { default: App } = await import('@/App.vue');
     const wrapper = mount(App, { global: { plugins: [router, createI18nInstance()] } });
     await flushPromises();
     return wrapper;
