@@ -1,7 +1,12 @@
+// Load the lazy route pages up front: compiling them inside the first test can exceed its timeout.
+import '@/tools/video-generation/JobPage.vue';
+import '@/tools/video-generation/VideoGenerationPage.vue';
+
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory } from 'vue-router';
 
+import App from '@/App.vue';
 import { createI18nInstance } from '@/i18n';
 import en from '@/i18n/en.json';
 import { createAppRouter } from '@/router';
@@ -94,7 +99,6 @@ async function mountAt(path = '/tools/video-generation'): Promise<{
   const router = createAppRouter(createMemoryHistory(), [tool as ToolModule]);
   await router.push(path);
   await router.isReady();
-  const { default: App } = await import('@/App.vue');
   const wrapper = mount(App, {
     attachTo: document.body,
     global: { plugins: [router, createI18nInstance()] },

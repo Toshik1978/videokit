@@ -1,3 +1,6 @@
+// Load the lazy route pages up front: compiling them inside the first test can exceed its timeout.
+import '@/tools/youtube-prep/JobPage.vue';
+
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory } from 'vue-router';
